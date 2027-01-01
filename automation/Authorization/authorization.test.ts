@@ -41,4 +41,21 @@ test.describe('Negative tests for authorization', () => {
             await expect(page.getByTestId('error')).toHaveText(expectedError);
         });
     });
+
+    test('Repeating click on login button should not authorize', async ({ page }) => {
+        await page.goto('/');
+        const loginPage = new LoginPage(page);
+
+        await page.getByTestId('username').fill('standard_user');
+        await page.getByTestId('password').fill('wrong_password');
+
+        await page.getByTestId('login-button').click();
+        await expect(page.getByTestId('error')).toHaveText('Epic sadface: Username and password do not match any user in this service');
+
+        await page.getByTestId('login-button').click();
+        await expect(page.getByTestId('error')).toHaveText('Epic sadface: Username and password do not match any user in this service');
+        
+        await page.getByTestId('login-button').click();
+        await expect(page.getByTestId('error')).toHaveText('Epic sadface: Username and password do not match any user in this service');
+    })
 });
