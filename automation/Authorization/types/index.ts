@@ -1,0 +1,1 @@
+export type users = Record<string, Record<string, string>>
