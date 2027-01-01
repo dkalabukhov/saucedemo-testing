@@ -23,7 +23,7 @@ export const USERS: users = {
     },
 } 
 
-export const lockedOutUser: Record<string, string> = {
+export const LOCKEDOUTUSER: Record<string, string> = {
     username: 'locked_out_user',
     password: 'secret_sauce',
 }
